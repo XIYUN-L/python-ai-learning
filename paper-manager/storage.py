@@ -1,6 +1,8 @@
 import json
+from pathlib import Path
 
-DATA_FILE = "papers.json"
+BASE_DIR = Path(__file__).resolve().parent       # 当前 storage.py 所在文件夹
+DATA_FILE = BASE_DIR / "papers.json"             # 拼出绝对路径
 
 def load_papers():
     """从JSON文件加载论文列表"""
@@ -8,6 +10,8 @@ def load_papers():
         with open(DATA_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     except FileNotFoundError:
+        return []
+    except json.JSONDecodeError:
         return []
     
 def save_papers(papers):
