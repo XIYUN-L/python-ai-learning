@@ -1,4 +1,6 @@
-papers = []
+import storage
+
+papers = storage.load_papers()
 
 def add_paper(title, authors, year, topic):
     """添加论文到列表中"""
@@ -9,6 +11,7 @@ def add_paper(title, authors, year, topic):
         "topic": topic
     }
     papers.append(paper)
+    storage.save_papers(papers)
     return paper
 
 def show_papers():

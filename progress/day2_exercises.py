@@ -26,7 +26,7 @@ print(s.strip().lower())
 print(len(s.strip().upper().split()))    
 
 # 第四问
-titles = ["Fedavg", "FedProx", "FedBN"]
+titles = ["FedAvg", "FedProx", "FedBN"]
 titles.append("FedPMKD")
 print(len(titles))
 print(titles[0],titles[-1])
