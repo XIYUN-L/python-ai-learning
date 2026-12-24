@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-BASE_DIR = Path(__file__).resolve().parent       # 当前 storage.py 所在文件夹
+BASE_DIR = Path(__file__).resolve().parent.parent       # 项目根目录所在文件夹
 DATA_FILE = BASE_DIR / "papers.json"             # 拼出绝对路径
 
 def load_papers()-> list[dict[str, Any]]:
