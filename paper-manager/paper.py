@@ -5,7 +5,7 @@ class Paper:
     authors: str   
     year: int
     topic: str
-    def __init__(self: "Paper", title: str, authors: str, year: int, topic: str) -> None:
+    def __init__(self, title: str, authors: str, year: int, topic: str) -> None:
         self.title = title
         self.authors = authors
         self.year = year
