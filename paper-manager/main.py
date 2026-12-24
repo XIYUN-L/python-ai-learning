@@ -1,16 +1,16 @@
 import storage
 import paper
-
+from typing import Any
 papers = [paper.Paper.from_dict(p) for p in storage.load_papers()]  # 加载时论文列表转为对象
 
-def add_paper(title, authors, year, topic):
+def add_paper(title: str, authors: str, year: int, topic: str) -> paper.Paper:
     """添加论文到列表中"""
     p = paper.Paper(title, authors, year, topic)
     papers.append(p)
     storage.save_papers([p.to_dict() for p in papers])  # 保存前转为字典列表
     return p
 
-def show_papers():
+def show_papers()-> None:
     """显示所有论文"""
     if not papers:
         print("暂无论文")
@@ -18,12 +18,12 @@ def show_papers():
     for i, p in enumerate(papers, 1):
         print(f"{i}. {p}")
 
-def search_papers(papers, keyword):
+def search_papers(papers: list[paper.Paper], keyword: str)->list[paper.Paper]:
     """在 标题/作者/研究方向 里查找 keyword（不区分大小写），返回匹配的 Paper 列表"""
     keyword_lower = keyword.lower()
     return [p for p in papers if keyword_lower in p.title.lower() or keyword_lower in p.authors.lower() or keyword_lower in p.topic.lower()]
 
-def update_paper(papers, idx):
+def update_paper(papers: list[paper.Paper], idx: int)-> None:
     """更新指定索引的论文信息"""
     if idx<0 or idx>=len(papers):
         print("索引无效")
@@ -51,7 +51,7 @@ def update_paper(papers, idx):
     print("论文信息已更新。")
     
     
-def delete_paper(papers, idx):
+def delete_paper(papers: list[paper.Paper], idx: int)-> None:
     """删除指定索引的论文"""
     if idx<0 or idx>=len(papers):
         print("索引无效")
@@ -66,7 +66,7 @@ def delete_paper(papers, idx):
     print(f"已删除：《{p.title}》（{p.year}）")
 
 
-def main():
+def main()-> None:
     """主函数，提供论文管理功能"""
     print("= 论文管理 v0 =")
     print("1. 添加论文")
